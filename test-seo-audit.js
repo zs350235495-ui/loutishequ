@@ -95,6 +95,7 @@ const htmlFiles = [
     path.join(rootDir, 'posts/doc-26128.html'),
     path.join(rootDir, 'posts/doc-26132.html'),
     path.join(rootDir, 'articles/2026-tizi-cesu-wangzhan-shice-zhinan.html'),
+    path.join(rootDir, 'articles/2026-tizi-cesu-wangzhan-wangongfeng-shice-zhinan.html'),
     path.join(rootDir, 'articles/2026-airport-ladder-mobile-travel-guide.html'),
     path.join(rootDir, 'articles/2026-airport-ladder-streaming-loadbalance-guide.html'),
     path.join(rootDir, 'articles/gaming-low-latency-fullcone-nat-airport-ladder-2026.html'),
@@ -256,42 +257,44 @@ if (goHtmlContent.includes('name="description"')) {
     logFail('go.html: 缺失 Meta Description 标签！');
 }
 
-// 4.2 robots.txt 严禁 Disallow: /go/ 或 /go.html
+// 4.2 robots.txt 必须配置 Disallow: /go/ 锁住站内权重
 const robotsContent = fs.readFileSync(path.join(rootDir, 'robots.txt'), 'utf8');
 const hasDisallowGo = robotsContent.split('\n').some(line => {
     const trimmed = line.trim();
-    return !trimmed.startsWith('#') && /^Disallow:\s*\/go(\/|\.html)?/i.test(trimmed);
+    return !trimmed.startsWith('#') && /^Disallow:\s*\/go\/$/i.test(trimmed);
 });
 if (hasDisallowGo) {
-    logFail('robots.txt 存在 Disallow: /go/ 或 /go.html，会导致 Bing Webmaster Tools 报 Blocked 严重错误！');
+    logPass('robots.txt 已配置 Disallow: /go/ 锁住站内权重，避免搜索引擎顺着中转路径爬出站外');
 } else {
-    logPass('robots.txt 遵循搜索引擎合规策略 (未对 /go/ 或 /go.html 进行 Disallow 拦截)');
+    logFail('robots.txt 缺失 Disallow: /go/ 权重保护规则！');
 }
 
-// 4.3 检查 index.html、leaderboard.html、leaderboard/index.html 中的所有 /go.html?id= 链接
+// 4.3 检查 index.html、leaderboard.html、leaderboard/index.html 中的所有 /go/* 链接
 let totalIsolatedAffLinks = 0;
 let nonCompliantAffLinks = 0;
 ['index.html', 'leaderboard.html', 'leaderboard/index.html'].forEach(f => {
     const fContent = fs.readFileSync(path.join(rootDir, f), 'utf8');
-    const goLinks = fContent.match(/<a[^>]+href=["']\/go\.html\?id=[^"']+["'][^>]*>/gi) || [];
+    const goLinks = fContent.match(/<a[^>]+href=["']\/go\/[^"']+["'][^>]*>/gi) || [];
     totalIsolatedAffLinks += goLinks.length;
     goLinks.forEach(tag => {
-        if (!/rel=["'][^"']*nofollow\s+sponsored\s+noopener\s+noreferrer[^"']*["']/i.test(tag)) {
-            logFail(`${f}: 跳转链接缺失 rel="nofollow sponsored noopener noreferrer": ${tag}`);
+        if (!/rel=["'][^"']*nofollow[^"']*noopener[^"']*noreferrer[^"']*["']/i.test(tag) || !/target=["']_blank["']/i.test(tag)) {
+            logFail(`${f}: 跳转链接缺失 rel="nofollow ... noopener noreferrer" 或 target="_blank": ${tag}`);
             nonCompliantAffLinks++;
         }
     });
-    // 检查是否依然残留外部直连机场 AFF 链接
+    // 检查是否依然残留外部直连机场 AFF 链接或旧 /go.html?id= 链接
     const directAff = fContent.match(/<a[^>]+href=["']https?:\/\/[^"']*(?:huanqiutiaff|dalaoyunaff|yunjiexianaff|liulianyunaff|shandianshuaff|shenxingaff|jlyvipaff|speedworldaff|ytjcok|kunpengjiasu|jichang\.best|edgenovaaff|kuailiaff|gntvipaff|kosingaff)[^"']*["']/gi) || [];
     if (directAff.length > 0) {
         logFail(`${f}: 依然残留 ${directAff.length} 处外部直连 AFF 链接！`);
     } else {
-        logPass(`${f}: 0 处外部直连 AFF 链接，已 100% 隔离至 /go.html`);
+        logPass(`${f}: 0 处外部直连 AFF 链接，已 100% 隔离至 /go/* 302 中转路径`);
     }
 });
 
 if (totalIsolatedAffLinks > 0 && nonCompliantAffLinks === 0) {
-    logPass(`全站共发现 ${totalIsolatedAffLinks} 处标准 302 隔离安全内链，且 100% 具备 rel="nofollow sponsored noopener noreferrer"`);
+    logPass(`全站共发现 ${totalIsolatedAffLinks} 处标准 /go/* 302 隔离安全内链，且 100% 具备 rel="nofollow ... noopener noreferrer" 与 target="_blank"`);
+} else if (totalIsolatedAffLinks === 0) {
+    logFail('未检测到任何 /go/* 302 中转链接！');
 }
 
 // 检查所有 /go/*/index.html 承接页是否均已具备 Meta Description (防止搜索引擎 Site Audit 报 ERROR: Meta Description tag missing)
@@ -367,6 +370,7 @@ server.listen(8999, '127.0.0.1', async () => {
         '/posts/doc-26128.html',
         '/posts/doc-26132.html',
         '/articles/2026-tizi-cesu-wangzhan-shice-zhinan.html',
+        '/articles/2026-tizi-cesu-wangzhan-wangongfeng-shice-zhinan.html',
         '/articles/2026-airport-ladder-mobile-travel-guide.html',
         '/articles/2026-airport-ladder-streaming-loadbalance-guide.html',
         '/articles/gaming-low-latency-fullcone-nat-airport-ladder-2026.html',

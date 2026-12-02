@@ -13,7 +13,8 @@ Allow: /assets/
 Allow: /css/
 Allow: /posts/
 Disallow: /scratch/
-# 合规隔离与直达承接页说明 (严禁设置对 /go/ 与 /go.html 目录的抓取拦截，避免 Bing/Google Webmaster Tools 报 Blocked by robots.txt 错误；统一依靠 meta noindex 标签与 rel="nofollow sponsored" 合规静默隔离)
+Disallow: /go/
+# 锁住站内权重：禁止搜索引擎蜘蛛顺着 /go/ 中转路径爬出站外，避免权重流失；同时保留全站文章与 sitemap.xml 正常抓取
 
 # 微软 Bing 搜索引擎与实时检测工具显式放行
 User-agent: bingbot

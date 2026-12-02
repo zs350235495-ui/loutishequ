@@ -1,9 +1,13 @@
 # ========================================================
-# Cloudflare Pages / Netlify 302 Redirects for AFF & Channels
-# tizishequ.com - 梯子社区全站 302 隔离与合规跳转表
+# Cloudflare Pages 原生 _redirects 301 & 302 重定向规则
+# tizishequ.com - 梯子社区全站权重集中与 302 隔离跳转表
 # ========================================================
 
-# 1. 核心服务商 /go/ 路径 302 重定向 (支持标准全名与速记短别名)
+# 1. 301 永久重定向（集中站内权重，与页面 Canonical 标签保持一致）
+/index.html / 301
+https://www.tizishequ.com/* https://tizishequ.com/:splat 301
+
+# 2. 核心服务商 /go/ 路径 302 临时跳转（支持标准全名与速记短别名）
 /go/huanqiuti https://123pps01.huanqiutiaff.com/#/?code=j5VBUvw0 302
 /go/hqt https://123pps01.huanqiutiaff.com/#/?code=j5VBUvw0 302
 /go/dalaoyun https://ppsvip01.dalaoyunaff.com/#/?code=Iz1GlCVa 302
@@ -43,88 +47,4 @@
 /go/nexitally https://bit.ly/479JoLM 302
 /go/naixi https://bit.ly/479JoLM 302
 /go/kycloud https://bit.ly/41xd5Fl 302
-/go/tg https://t.me/huanqiuti8899 302
-
-# 2. Netlify / Cloudflare 针对 /go.html?id=xxx 参数化规则
-/go.html id=huanqiuti https://123pps01.huanqiutiaff.com/#/?code=j5VBUvw0 302!
-/go.html id=hqt https://123pps01.huanqiutiaff.com/#/?code=j5VBUvw0 302!
-/go.html id=dalaoyun https://ppsvip01.dalaoyunaff.com/#/?code=Iz1GlCVa 302!
-/go.html id=dly https://ppsvip01.dalaoyunaff.com/#/?code=Iz1GlCVa 302!
-/go.html id=yunjiexian https://pp01.yunjiexianaff.com/#/?code=6Y9vSMcc 302!
-/go.html id=yjx https://pp01.yunjiexianaff.com/#/?code=6Y9vSMcc 302!
-/go.html id=liulianyun https://123pp01.liulianyunaff.com/#/?code=MsZP3u7G 302!
-/go.html id=lly https://123pp01.liulianyunaff.com/#/?code=MsZP3u7G 302!
-/go.html id=shandianshu https://ppsvip01.shandianshuaff.com/#/?code=QbLF8tjB 302!
-/go.html id=sds https://ppsvip01.shandianshuaff.com/#/?code=QbLF8tjB 302!
-/go.html id=shenxing https://pps123.shenxingaff.com/#/?code=6tQ7zHUc 302!
-/go.html id=sxjs https://pps123.shenxingaff.com/#/?code=6tQ7zHUc 302!
-/go.html id=jilianyun https://haozevpn.jlyvipaff.com/#/?code=jwCMOvQO 302!
-/go.html id=jly https://haozevpn.jlyvipaff.com/#/?code=jwCMOvQO 302!
-/go.html id=sujie https://pygllc.speedworldaff.cc/#/?code=kcoensXG 302!
-/go.html id=sj https://pygllc.speedworldaff.cc/#/?code=kcoensXG 302!
-/go.html id=yuntu https://super.ytjcok.org/#/register?code=poKwFVtv 302!
-/go.html id=ytjc https://super.ytjcok.org/#/register?code=poKwFVtv 302!
-/go.html id=kunpeng https://kunpengjiasu.com/#/register?code=WPugVZUe 302!
-/go.html id=kpjs https://kunpengjiasu.com/#/register?code=WPugVZUe 302!
-/go.html id=shunyun https://ddd.jichang.best/#/register?code=nldUZaYc 302!
-/go.html id=sy https://ddd.jichang.best/#/register?code=nldUZaYc 302!
-/go.html id=edgenova https://wep.edgenovaaff.com/#/?code=mLLL6h6F 302!
-/go.html id=byjd https://wep.edgenovaaff.com/#/?code=mLLL6h6F 302!
-/go.html id=kuaili https://fanxiaobin.kuailiaff.com/#/?code=e0cAmK7F 302!
-/go.html id=klkl https://fanxiaobin.kuailiaff.com/#/?code=e0cAmK7F 302!
-/go.html id=guangnianti https://gnt001.gntvipaff.cc/#/?code=PQhPFDhO 302!
-/go.html id=gnt https://gnt001.gntvipaff.cc/#/?code=PQhPFDhO 302!
-/go.html id=kexinyun https://everett7623.kosingaff.com/#/?code=sFKkfEYs 302!
-/go.html id=kxy https://everett7623.kosingaff.com/#/?code=sFKkfEYs 302!
-/go.html id=ytoo https://bit.ly/3RMx8wl 302!
-/go.html id=flyingbird https://bit.ly/4oJDydt 302!
-/go.html id=puffcloud https://bit.ly/480Yp3W 302!
-/go.html id=paofuyun https://bit.ly/480Yp3W 302!
-/go.html id=flowercloud https://bit.ly/3GXSiVD 302!
-/go.html id=huayun https://bit.ly/3GXSiVD 302!
-/go.html id=nexitally https://bit.ly/479JoLM 302!
-/go.html id=naixi https://bit.ly/479JoLM 302!
-/go.html id=kycloud https://bit.ly/41xd5Fl 302!
-/go.html id=tg https://t.me/huanqiuti8899 302!
-
-# 3. Netlify / Cloudflare 针对 /go?id=xxx 参数化规则 (无 .html 干净路径兼容)
-/go id=huanqiuti https://123pps01.huanqiutiaff.com/#/?code=j5VBUvw0 302!
-/go id=hqt https://123pps01.huanqiutiaff.com/#/?code=j5VBUvw0 302!
-/go id=dalaoyun https://ppsvip01.dalaoyunaff.com/#/?code=Iz1GlCVa 302!
-/go id=dly https://ppsvip01.dalaoyunaff.com/#/?code=Iz1GlCVa 302!
-/go id=yunjiexian https://pp01.yunjiexianaff.com/#/?code=6Y9vSMcc 302!
-/go id=yjx https://pp01.yunjiexianaff.com/#/?code=6Y9vSMcc 302!
-/go id=liulianyun https://123pp01.liulianyunaff.com/#/?code=MsZP3u7G 302!
-/go id=lly https://123pp01.liulianyunaff.com/#/?code=MsZP3u7G 302!
-/go id=shandianshu https://ppsvip01.shandianshuaff.com/#/?code=QbLF8tjB 302!
-/go id=sds https://ppsvip01.shandianshuaff.com/#/?code=QbLF8tjB 302!
-/go id=shenxing https://pps123.shenxingaff.com/#/?code=6tQ7zHUc 302!
-/go id=sxjs https://pps123.shenxingaff.com/#/?code=6tQ7zHUc 302!
-/go id=jilianyun https://haozevpn.jlyvipaff.com/#/?code=jwCMOvQO 302!
-/go id=jly https://haozevpn.jlyvipaff.com/#/?code=jwCMOvQO 302!
-/go id=sujie https://pygllc.speedworldaff.cc/#/?code=kcoensXG 302!
-/go id=sj https://pygllc.speedworldaff.cc/#/?code=kcoensXG 302!
-/go id=yuntu https://super.ytjcok.org/#/register?code=poKwFVtv 302!
-/go id=ytjc https://super.ytjcok.org/#/register?code=poKwFVtv 302!
-/go id=kunpeng https://kunpengjiasu.com/#/register?code=WPugVZUe 302!
-/go id=kpjs https://kunpengjiasu.com/#/register?code=WPugVZUe 302!
-/go id=shunyun https://ddd.jichang.best/#/register?code=nldUZaYc 302!
-/go id=sy https://ddd.jichang.best/#/register?code=nldUZaYc 302!
-/go id=edgenova https://wep.edgenovaaff.com/#/?code=mLLL6h6F 302!
-/go id=byjd https://wep.edgenovaaff.com/#/?code=mLLL6h6F 302!
-/go id=kuaili https://fanxiaobin.kuailiaff.com/#/?code=e0cAmK7F 302!
-/go id=klkl https://fanxiaobin.kuailiaff.com/#/?code=e0cAmK7F 302!
-/go id=guangnianti https://gnt001.gntvipaff.cc/#/?code=PQhPFDhO 302!
-/go id=gnt https://gnt001.gntvipaff.cc/#/?code=PQhPFDhO 302!
-/go id=kexinyun https://everett7623.kosingaff.com/#/?code=sFKkfEYs 302!
-/go id=kxy https://everett7623.kosingaff.com/#/?code=sFKkfEYs 302!
-/go id=ytoo https://bit.ly/3RMx8wl 302!
-/go id=flyingbird https://bit.ly/4oJDydt 302!
-/go id=puffcloud https://bit.ly/480Yp3W 302!
-/go id=paofuyun https://bit.ly/480Yp3W 302!
-/go id=flowercloud https://bit.ly/3GXSiVD 302!
-/go id=huayun https://bit.ly/3GXSiVD 302!
-/go id=nexitally https://bit.ly/479JoLM 302!
-/go id=naixi https://bit.ly/479JoLM 302!
-/go id=kycloud https://bit.ly/41xd5Fl 302!
-/go id=tg https://t.me/huanqiuti8899 302!
+/go/tg https://t.me/swbl1100 302
