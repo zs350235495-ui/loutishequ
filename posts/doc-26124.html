@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>彻底封堵真实 IP 暴露：WebRTC 与 DNS 泄漏排查指南 - 梯子社区 (tizishequ.com)</title>
     <link rel="stylesheet" href="/css/styles.css">
-    <meta name="description" content="深入解析真实物理 IP 泄露根因：详析 WebRTC STUN 穿透、DNS 污染回落及全局代理 UDP 缺失三大协议漏洞，详解 DoH/DoT 与 Fake-IP 虚拟映射阻断机制，提供完整自查 Checklist、Mihomo/TUN 核心防漏规则与浏览器深度加固方案。">
+    <meta name="description" content="深入解析科学上网真实物理IP暴露根因：详析WebRTC STUN穿透、DNS污染回落及全局代理UDP转发缺失三大常见协议漏洞，系统阐述DoH/DoT加密解析与Fake-IP虚拟映射阻断机制，提供完整自查Checklist、Mihomo/TUN核心防漏规则配置、终端IPv6泄露封堵与主流浏览器深度加固方案。">
     <meta name="keywords" content="WebRTC穿透, DNS防泄漏, Fake-IP, DoH/DoT, 网络安全排障, TUN严格路由, Mihomo配置, 梯子社区, tizishequ.com">
     <link rel="icon" type="image/png" href="/assets/favicon.png">
     <link rel="shortcut icon" href="/favicon.ico">
@@ -16,7 +16,7 @@
     <meta property="og:type" content="article">
     <meta property="og:url" content="https://tizishequ.com/posts/doc-26124.html">
     <meta property="og:title" content="彻底封堵真实 IP 暴露：WebRTC 与 DNS 泄漏排查指南">
-    <meta property="og:description" content="深入解析真实物理 IP 泄露根因：详析 WebRTC STUN 穿透、DNS 污染回落及全局代理 UDP 缺失三大协议漏洞，详解 DoH/DoT 与 Fake-IP 虚拟映射阻断机制，提供完整自查 Checklist、Mihomo/TUN 核心防漏规则与浏览器深度加固方案。">
+    <meta property="og:description" content="深入解析科学上网真实物理IP暴露根因：详析WebRTC STUN穿透、DNS污染回落及全局代理UDP转发缺失三大常见协议漏洞，系统阐述DoH/DoT加密解析与Fake-IP虚拟映射阻断机制，提供完整自查Checklist、Mihomo/TUN核心防漏规则配置、终端IPv6泄露封堵与主流浏览器深度加固方案。">
     <meta property="og:site_name" content="梯子社区 tizishequ.com">
     <meta property="og:image" content="https://tizishequ.com/assets/logo.png">
 
@@ -24,7 +24,7 @@
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:url" content="https://tizishequ.com/posts/doc-26124.html">
     <meta name="twitter:title" content="彻底封堵真实 IP 暴露：WebRTC 与 DNS 泄漏排查指南">
-    <meta name="twitter:description" content="深入解析真实物理 IP 泄露根因：详析 WebRTC STUN 穿透、DNS 污染回落及全局代理 UDP 缺失三大协议漏洞，详解 DoH/DoT 与 Fake-IP 虚拟映射阻断机制，提供完整自查 Checklist、Mihomo/TUN 核心防漏规则与浏览器深度加固方案。">
+    <meta name="twitter:description" content="深入解析科学上网真实物理IP暴露根因：详析WebRTC STUN穿透、DNS污染回落及全局代理UDP转发缺失三大常见协议漏洞，系统阐述DoH/DoT加密解析与Fake-IP虚拟映射阻断机制，提供完整自查Checklist、Mihomo/TUN核心防漏规则配置、终端IPv6泄露封堵与主流浏览器深度加固方案。">
     <meta name="twitter:image" content="https://tizishequ.com/assets/logo.png">
 
         <!-- Schema.org Article & Breadcrumbs Structured Data -->
